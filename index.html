@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宏生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- 左侧主面板：输入、输出、控制、生成按钮 -->
+        <div class="left-panel">
+            <h1>📜 宏生成器</h1>
+            <p>输入 <code>/动作 描述</code> 格式，自动生成 <code>/motion</code> + <code>/emote</code> 宏</p>
+
+            <!-- 输入与输出并排 -->
+            <div class="editor-grid">
+                <div class="input-area">
+                    <label for="rawText">输入内容：</label>
+                    <div class="line-counter" id="lineCounter">0/15</div>
+                    <textarea id="rawText" rows="12" placeholder="示例：
+你好！ 1
+/挥手 向大家用力挥手 3
+/坐下 休息"></textarea>
+                </div>
+
+                <div class="output-area">
+                    <div class="name-input-area">
+                        <label for="previewPlayerName">角色名称（仅预览）</label>
+                        <input type="text" id="previewPlayerName" maxlength="20">
+                    </div>
+                    <label for="macroOutput">生成内容：</label>
+                    <textarea id="macroOutput" rows="12" readonly></textarea>
+                    <button id="copyBtn">📋 复制到剪贴板</button>
+                </div>
+            </div>
+
+            <!-- 控制选项 -->
+            <div class="options-panel">
+                <label>
+                    <input type="checkbox" id="autoWait"> 自动添加wait
+                </label>
+                <label>
+                    <input type="checkbox" id="waitNewLine"> wait 换行
+                </label>
+                <label>
+                    默认频道:
+                    <select id="channelSelect">
+                        <option value="/s" selected>说话 /s</option>
+                        <option value="/e">默语 /e</option>
+                        <option value="/y">呼喊 /y</option>
+                        <option value="/p">小队 /p</option>
+                        <option value="/a">团队 /a</option>
+                        <option value="/fc">部队 /fc</option>
+                        <!-- 其他通讯贝等可自行添加 -->
+                    </select>
+                </label>
+                <label>
+                    等待秒数: <input type="number" id="waitSeconds" value="3" min="1" max="10" step="1">
+                </label>
+            </div>
+
+            <button id="generateBtn">✨ 生成</button>
+        </div>
+
+        <!-- 右侧面板 -->
+        <div class="right-panel">
+            <!-- 宏预览区域 -->
+            <div class="macro-preview-section">
+                <h2>宏预览</h2>
+                <p>显示生成宏的对话栏效果</p>
+                <button id="playMacroBtn">▶ 播放宏</button>
+                <div class="macro-preview" id="macroPreview">
+                    <div class="loading">等待生成宏...</div>
+                </div>
+            </div>
+
+            <!-- 使用说明区域 -->
+            <div class="instructions-section">
+                <h2>使用说明</h2>
+                <p><strong>/动作 动作描述</strong> → 生成 <code>/emote 描述</code> 和 <code>/动作 motion</code></p>
+                <p>无描述时只生成 <code>/动作 motion</code></p>
+                <p>不勾选自动添加wait时，在行尾添加 空格+数字 可自定义wait</p>
+                <h3>示例</h3>
+                <pre>
+输入：
+大家好！ 1
+/挥手 2
+/鞠躬 鞠了一躬
+
+输出：
+/s 大家好！
+&lt;wait.1&gt;
+/挥手 motion &lt;wait.2&gt;
+/emote 鞠了一躬
+/鞠躬 motion &lt;wait.4&gt;
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

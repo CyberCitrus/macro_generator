@@ -1,0 +1,26 @@
+{
+    "挥手": {
+        "emote": "挥手",
+        "motion": true
+    },
+    "坐下": {
+        "emote": "坐下",
+        "motion": true
+    },
+    "鞠躬": {
+        "emote": "鞠躬",
+        "motion": true
+    },
+    "拍手": {
+        "emote": "拍手",
+        "motion": true
+    },
+    "跳舞": {
+        "emote": "跳舞",
+        "motion": true
+    },
+    "准备战斗": {
+        "emote": "准备战斗",
+        "motion": true
+    }
+}
